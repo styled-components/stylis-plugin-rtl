@@ -2,7 +2,7 @@
 
 Stylis RTL plugin based on CSSJanus
 
-> NOTE! Use v1 of this plugin for styled-components v5, NOT v2 (v2 is for libraries that have upgraded to stylis v4, which s-c has not yet. At the moment only emotion 11 is updated.)
+> NOTE! Use v1 of this plugin for styled-components v5, and v2 for libraries on stylis v4 (emotion 11, styled-components v6).
 
 ## Installation
 
@@ -17,6 +17,28 @@ yarn add stylis-plugin-rtl@^1
 ```shell
 yarn add stylis-plugin-rtl stylis
 ```
+
+## Usage with emotion
+
+```javascript
+import { CacheProvider } from "@emotion/react";
+import createCache from "@emotion/cache";
+import { prefixer } from "stylis";
+import rtlPlugin from "stylis-plugin-rtl";
+
+const rtlCache = createCache({ key: "rtl", stylisPlugins: [prefixer, rtlPlugin] });
+
+function MakeItRTL({ children }) {
+  return <CacheProvider value={rtlCache}>{children}</CacheProvider>;
+}
+```
+
+#### NOTE: Match emotion's stylis version
+
+`@emotion/cache` pins its own copy of stylis (currently `4.2.0`). Install the same version, `yarn add stylis@4.2.0`,
+because the `prefixer` from stylis 4.3 and later throws `Cannot read properties of undefined (reading 'push')` on
+styles compiled by emotion's copy, for example `&::placeholder` rules (#46). Check the version emotion uses with
+`npm ls stylis`.
 
 ## Usage with styled-components v5+
 
